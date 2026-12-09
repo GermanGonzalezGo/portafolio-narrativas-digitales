@@ -40,8 +40,8 @@ h2{font-size:clamp(2.6rem,12vw,7.5rem);line-height:.95;margin-bottom:1.2rem}
 iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom:1rem}
 
 /* Aparición base (cada escena la mueve distinto) */
-.pieza{opacity:0;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),clip-path .9s cubic-bezier(.2,.8,.2,1)}
-.pieza.visible{opacity:1}
+.pieza>.int{opacity:0;transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),clip-path .9s cubic-bezier(.2,.8,.2,1)}
+.pieza.visible>.int{opacity:1}
 
 /* Portada */
 #portada{--fondo:var(--papel);--color:var(--tinta);display:flex;align-items:center}
@@ -54,24 +54,25 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 
 /* Audiovisual: cortes y planos */
 #audiovisual{--fondo:var(--tinta);--color:var(--tiza)}
-#audiovisual .pieza{clip-path:inset(0 0 100% 0);transform:scale(1.04)}
-#audiovisual .pieza.visible{clip-path:inset(0);transform:none}
+#audiovisual .pieza>.int{clip-path:inset(0 0 100% 0);transform:scale(1.04)}
+#audiovisual .pieza.visible>.int{clip-path:inset(0);transform:none}
 
 /* Sonoro: pulso */
 #sonoro{--fondo:var(--cobalto);--color:var(--tiza)}
 #sonoro::before,#sonoro::after{content:"";position:absolute;right:-12vmax;top:8vh;width:46vmax;height:46vmax;border:2px solid #fff;border-radius:50%;opacity:0;animation:pulso 3.6s ease-out infinite}
 #sonoro::after{animation-delay:1.8s}
 @keyframes pulso{0%{transform:scale(.4);opacity:.5}100%{transform:scale(1.3);opacity:0}}
-#sonoro .pieza{transform:translateX(-30px)}
-#sonoro .pieza.visible{transform:none}
+#sonoro .pieza>.int{transform:translateX(-30px)}
+#sonoro .pieza.visible>.int{transform:none}
 
 /* Corporal: giro, peso y pantalla completa */
 #corporal{--fondo:var(--coral);--color:var(--tinta);padding-top:7rem}
 #corporal .palabra{position:absolute;top:.5rem;left:0;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(7rem,32vw,24rem);line-height:1;color:transparent;-webkit-text-stroke:2px var(--tinta);opacity:.45;pointer-events:none;transform:translateX(calc(var(--prog,0) * -55%))}
 #corporal .dentro{max-width:78rem}
 #corporal .piezas{gap:6rem}
-#corporal .pieza{rotate:var(--giro,0deg);transform:translateY(60px) scale(.96)}
-#corporal .pieza.visible{transform:none}
+#corporal .pieza{rotate:var(--giro,0deg)}
+#corporal .pieza>.int{transform:translateY(60px) scale(.96)}
+#corporal .pieza.visible>.int{transform:none}
 #corporal .pieza:nth-child(even){margin-left:auto;width:88%}
 #corporal .pieza h3{font-size:clamp(1.8rem,6vw,3rem);font-weight:800;letter-spacing:-.02em}
 #corporal .hueco{border-color:var(--tinta)}
@@ -85,16 +86,17 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 /* Multimedia y transmedia: una historia que salta entre pantallas */
 #multimedia{--fondo:var(--lila);--color:var(--tinta)}
 #multimedia .piezas{border-left:3px solid var(--tinta);margin-left:.5rem;padding-left:1.6rem}
-#multimedia .pieza{position:relative;transform:translateX(40px)}
-#multimedia .pieza.visible{transform:none}
+#multimedia .pieza{position:relative}
+#multimedia .pieza>.int{transform:translateX(40px)}
+#multimedia .pieza.visible>.int{transform:none}
 #multimedia .pieza::before{content:"";position:absolute;left:calc(-1.6rem - 9px);top:.5rem;width:15px;height:15px;border-radius:50%;background:var(--cobalto);transform:scale(0);transition:transform .5s .3s}
 #multimedia .pieza.visible::before{transform:scale(1)}
 
 /* Otros: cosas que caen sobre la mesa */
 #otros{--fondo:var(--papel);--color:var(--tinta)}
 #otros .piezas{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.5rem 1.5rem;padding-top:1rem}
-#otros .pieza{background:var(--tiza);padding:1.25rem;box-shadow:0 12px 30px rgba(22,24,31,.18);transform:translateY(-70vh) rotate(var(--r0,12deg));transition:opacity .4s,transform 1s cubic-bezier(.3,1.5,.5,1)}
-#otros .pieza.visible{transform:translateY(0) rotate(var(--r,2deg))}
+#otros .pieza>.int{background:var(--tiza);padding:1.25rem;box-shadow:0 12px 30px rgba(22,24,31,.18);transform:translateY(-60vh) rotate(var(--r0,12deg));transition:opacity .4s,transform 1s cubic-bezier(.3,1.5,.5,1)}
+#otros .pieza.visible>.int{transform:translateY(0) rotate(var(--r,2deg))}
 
 /* Cierre */
 #cierre{--fondo:var(--tinta);--color:var(--tiza);display:flex;align-items:center}
@@ -112,7 +114,7 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .pieza,#otros .pieza,#audiovisual .pieza,#sonoro .pieza,#corporal .pieza,#multimedia .pieza{opacity:1;transform:none;clip-path:none;transition:none}
+ .pieza>.int,#otros .pieza>.int,#audiovisual .pieza>.int,#sonoro .pieza>.int,#corporal .pieza>.int,#multimedia .pieza>.int{opacity:1;transform:none;clip-path:none;transition:none}
  #multimedia .pieza::before{transform:scale(1);transition:none}
  #escritural .pieza h3 span{background-size:100% 3px;transition:none}
  #sonoro::before,#sonoro::after{animation:none}
@@ -225,7 +227,7 @@ escenas.forEach(e => {
   s.setAttribute("aria-labelledby", "t-" + e.id);
   s.innerHTML = `${e.id === "corporal" ? '<div class="palabra" aria-hidden="true">cuerpo cuerpo cuerpo</div>' : ""}
    <div class="dentro"><h2 id="t-${e.id}">${esc(e.nombre)}</h2><p class="intro">${esc(e.intro)}</p>
-   <div class="piezas">${e.piezas.map(p => `<article class="pieza">${medio(p)}<h3><span>${esc(p.titulo)}</span></h3>${p.nota ? `<p>${esc(p.nota)}</p>` : ""}${enlace(p)}</article>`).join("")}</div></div>`;
+   <div class="piezas">${e.piezas.map(p => `<article class="pieza"><div class="int">${medio(p)}<h3><span>${esc(p.titulo)}</span></h3>${p.nota ? `<p>${esc(p.nota)}</p>` : ""}${enlace(p)}</div></article>`).join("")}</div></div>`;
   main.appendChild(s);
 });
 
