@@ -28,7 +28,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 
 /* Escenas */
-.escena{position:relative;min-height:100svh;padding:6rem 1.25rem 5rem;background:var(--fondo);color:var(--color);overflow:hidden}
+.escena{position:relative;min-height:100vh;min-height:100svh;padding:6rem 1.25rem 5rem;background:var(--fondo);color:var(--color);overflow:hidden}
 .dentro{position:relative;max-width:62rem;margin:0 auto;padding-right:0}
 h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;margin:0}
 h2{font-size:clamp(2.6rem,12vw,7.5rem);line-height:.95;margin-bottom:1.2rem}
@@ -43,9 +43,9 @@ h2{font-size:clamp(2.6rem,12vw,7.5rem);line-height:.95;margin-bottom:1.2rem}
 /* Video y huecos */
 .video,.hueco{aspect-ratio:16/9;width:100%;margin-bottom:1rem;position:relative}
 .video{background:#000 center/cover no-repeat}
-.video button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.video button{all:unset;cursor:pointer;position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center}
 .video button::before{content:"";border-left:34px solid #fff;border-top:20px solid transparent;border-bottom:20px solid transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video iframe{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0}
 .hueco{border:2px dashed currentColor;display:grid;place-items:center;text-align:center;padding:1rem;opacity:.55;font-style:italic;font-size:1rem}
 iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom:1rem}
 
@@ -114,8 +114,8 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 #cierre a:hover{color:var(--coral)}
 
 /* Barra, idioma y menú */
-.barra{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.1rem;mix-blend-mode:difference;color:#fff;font-family:var(--display);font-weight:500}
-.barra a,.barra button{all:unset;cursor:pointer;color:#fff;font:inherit;padding:.35rem .4rem}
+.barra{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.35rem .9rem;background:var(--tinta);color:#fff;font-family:var(--display);font-weight:500}
+.barra a,.barra button{background:none;border:0;margin:0;border-radius:0;cursor:pointer;color:inherit;font:inherit;padding:.6rem .5rem;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .barra .marca{font-weight:800;letter-spacing:-.02em}
 .barra .acciones{display:flex;align-items:center;gap:.75rem}
 .idioma{display:flex;gap:.1rem;font-size:.9rem}
@@ -126,7 +126,7 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 body.menu .m-abrir{display:none}
 body.menu .m-cerrar{display:inline}
 body.menu{overflow:hidden}
-.menu-overlay{position:fixed;inset:0;z-index:40;background:var(--tinta);color:var(--tiza);padding:5.5rem 1.5rem 2rem;overflow:auto;transform:translateY(-100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.menu-overlay{position:fixed;top:0;right:0;bottom:0;left:0;-webkit-overflow-scrolling:touch;z-index:40;background:var(--tinta);color:var(--tiza);padding:5.5rem 1.5rem 2rem;overflow:auto;transform:translateY(-100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 body.menu .menu-overlay{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .menu-overlay nav{max-width:62rem;margin:0 auto}
 .menu-overlay a{display:block;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none}
@@ -170,7 +170,7 @@ html[lang="es"] [data-l="en"],html[lang="en"] [data-l="es"]{display:none!importa
   </div>
 </header>
 
-<div class="menu-overlay" id="menu" inert><nav id="listaMenu" aria-label="Secciones / Sections"></nav></div>
+<div class="menu-overlay" id="menu" aria-hidden="true"><nav id="listaMenu" aria-label="Secciones / Sections"></nav></div>
 
 <section class="escena" id="portada">
   <div class="dentro">
@@ -302,9 +302,16 @@ const itemsMenu = [
 ];
 document.getElementById("listaMenu").innerHTML = itemsMenu.map(i => `<a href="#${i.id}"><span class="mn">${T(i.nombre)}</span><span class="md">${T(i.d)}</span></a>`).join("");
 const boton = document.getElementById("botonMenu"), menu = document.getElementById("menu");
-function abrir(v) { document.body.classList.toggle("menu", v); boton.setAttribute("aria-expanded", v); menu.inert = !v; }
+function abrir(v) { document.body.classList.toggle("menu", v); boton.setAttribute("aria-expanded", v); menu.setAttribute("aria-hidden", !v); }
 boton.addEventListener("click", () => abrir(!document.body.classList.contains("menu")));
-menu.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
+menu.addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  e.preventDefault();
+  const destino = document.getElementById(a.getAttribute("href").slice(1));
+  abrir(false);
+  setTimeout(() => { if (destino) destino.scrollIntoView({ behavior: movimiento ? "smooth" : "auto" }); }, 60);
+});
 addEventListener("keydown", e => { if (e.key === "Escape") abrir(false); });
 
 /* Idioma: automático según el navegador; el botón lo cambia y se recuerda */
