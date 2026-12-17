@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Germán González, narrativas digitales</title>
-<meta name="description" content="Portafolio de Germán González: audiovisual, sonoro, corporal, escritural y multimedia.">
+<title>Germán González, narrativas digitales / digital narratives</title>
+<meta name="description" content="Portafolio de Germán González: audiovisual, sonoro, corporal, escritural y multimedia. / Germán González's portfolio: audiovisual, sound, body, writing and multimedia.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Germán González, narrativas digitales">
-<meta property="og:description" content="Portafolio: audiovisual, sonoro, corporal, escritural y multimedia.">
+<meta property="og:url" content="https://germangonzalezgo.github.io/portafolio-narrativas-digitales/">
+<meta property="og:title" content="Germán González, narrativas digitales / digital narratives">
+<meta property="og:description" content="Portafolio · Portfolio: audiovisual, sonoro / sound, corporal / body, escritural / writing, multimedia.">
 <meta property="og:image" content="https://germangonzalezgo.github.io/portafolio-narrativas-digitales/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +29,7 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 
 /* Escenas */
 .escena{position:relative;min-height:100svh;padding:6rem 1.25rem 5rem;background:var(--fondo);color:var(--color);overflow:hidden}
-.dentro{position:relative;max-width:62rem;margin:0 auto;padding-right:2.2rem}
+.dentro{position:relative;max-width:62rem;margin:0 auto;padding-right:0}
 h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.035em;margin:0}
 h2{font-size:clamp(2.6rem,12vw,7.5rem);line-height:.95;margin-bottom:1.2rem}
 .intro{max-width:32rem;font-size:1.25rem;margin:0 0 3.5rem}
@@ -111,14 +113,36 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 #cierre ul{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.75rem 2rem;font-family:var(--display);font-weight:500;font-size:1.5rem}
 #cierre a:hover{color:var(--coral)}
 
-/* Índice lateral */
-.indice{position:fixed;right:.4rem;top:50%;transform:translateY(-50%);z-index:20;mix-blend-mode:difference;color:#fff}
-.indice ul{list-style:none;margin:0;padding:0}
-.indice a{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.4rem .35rem;color:#fff;text-decoration:none;font-family:var(--display);font-weight:500;font-size:.85rem}
-.indice .et{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
-.indice .pt{width:11px;height:11px;border:2px solid #fff;border-radius:50%;flex:none;transition:background .2s,transform .2s}
-.indice a:hover .et,.indice a.activa .et{max-width:10rem}
-.indice a.activa .pt{background:#fff;transform:scale(1.25)}
+/* Barra, idioma y menú */
+.barra{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.1rem;mix-blend-mode:difference;color:#fff;font-family:var(--display);font-weight:500}
+.barra a,.barra button{all:unset;cursor:pointer;color:#fff;font:inherit;padding:.35rem .4rem}
+.barra .marca{font-weight:800;letter-spacing:-.02em}
+.barra .acciones{display:flex;align-items:center;gap:.75rem}
+.idioma{display:flex;gap:.1rem;font-size:.9rem}
+.idioma button{opacity:.6}
+.idioma button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.barra a:focus-visible,.barra button:focus-visible{outline:2px solid #fff}
+.m-cerrar{display:none}
+body.menu .m-abrir{display:none}
+body.menu .m-cerrar{display:inline}
+body.menu{overflow:hidden}
+.menu-overlay{position:fixed;inset:0;z-index:40;background:var(--tinta);color:var(--tiza);padding:5.5rem 1.5rem 2rem;overflow:auto;transform:translateY(-100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+body.menu .menu-overlay{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.menu-overlay nav{max-width:62rem;margin:0 auto}
+.menu-overlay a{display:block;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none}
+.menu-overlay .mn{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,7vw,3.2rem);letter-spacing:-.03em;line-height:1.05}
+.menu-overlay .md{display:block;font-style:italic;opacity:.7;font-size:1rem}
+.menu-overlay a:hover .mn{color:var(--coral)}
+.menu-overlay a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+html[lang="es"] [data-l="en"],html[lang="en"] [data-l="es"]{display:none!important}
+
+/* Reel y publicación de Instagram */
+.pareja{margin-top:5rem}
+.pareja .sub{margin:0 0 1.5rem;font-family:var(--display);font-weight:500;font-size:1.5rem}
+.ig-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2rem;align-items:start}
+.ig{margin:0}
+.ig blockquote{margin:0;max-width:540px;width:100%}
+.ig figcaption{margin-top:.75rem;max-width:30rem}
 
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -126,21 +150,35 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
  #multimedia .pieza::before{transform:scale(1);transition:none}
  #escritural .pieza h3 span{background-size:100% 3px;transition:none}
  #sonoro::before,#sonoro::after{animation:none}
- .letra,.letra.activa,.indice .et{transition:none}
+ .letra,.letra.activa,.menu-overlay,body.menu .menu-overlay{transition:none}
 }
 </style>
 </head>
 <body>
 
-<nav class="indice" aria-label="Escenas"><ul id="indice"></ul></nav>
-
-<header class="escena" id="portada">
-  <div class="dentro">
-    <h1 id="nombre" aria-label="Germán González"><span class="linea">Germán</span><span class="linea">González</span></h1>
-    <p class="frase">Estudio Narrativas Digitales en la Universidad de los Andes. Mi trabajo pasa por la imagen, el sonido, el cuerpo y la escritura.</p>
-    <p class="pista">Mueve el dedo sobre mi nombre y desliza hacia abajo.</p>
+<header class="barra">
+  <a class="marca" href="#portada">Germán González</a>
+  <div class="acciones">
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" id="botonMenu" aria-expanded="false" aria-controls="menu">
+      <span class="m-abrir"><span data-l="es">Menú</span><span data-l="en">Menu</span></span>
+      <span class="m-cerrar"><span data-l="es">Cerrar</span><span data-l="en">Close</span></span>
+    </button>
   </div>
 </header>
+
+<div class="menu-overlay" id="menu" inert><nav id="listaMenu" aria-label="Secciones / Sections"></nav></div>
+
+<section class="escena" id="portada">
+  <div class="dentro">
+    <h1 id="nombre" aria-label="Germán González"><span class="linea">Germán</span><span class="linea">González</span></h1>
+    <p class="frase"><span data-l="es">Estudio Narrativas Digitales en la Universidad de los Andes. Mi trabajo pasa por la imagen, el sonido, el cuerpo y la escritura.</span><span data-l="en">I study Digital Narratives at Universidad de los Andes. My work moves through image, sound, body and writing.</span></p>
+    <p class="pista"><span data-l="es">Mueve el dedo sobre mi nombre y desliza hacia abajo.</span><span data-l="en">Move your finger over my name and scroll down.</span></p>
+  </div>
+</section>
 
 <main id="escenas"></main>
 
@@ -148,123 +186,145 @@ iframe.spotify{width:100%;height:152px;border:0;border-radius:12px;margin-bottom
 /* ===============================================================
    AQUÍ PONES TU MATERIAL. Es lo único que necesitas editar.
 
-   Cada pieza tiene:
-     titulo   el nombre de la pieza
-     nota     una o dos frases que expliquen de qué se trata
-     youtube  el ID del video (lo que va después de v= en el enlace
-              de YouTube; en youtu.be/ABC123 el ID es ABC123)
-     spotify  la parte final del enlace del episodio, por ejemplo
-              "episode/4rOoJ6Egrf8K2IrywzwOMk"
-     imagen   la ruta de una imagen que subas a la carpeta img/,
-              por ejemplo "img/dibujo1.jpg"
-     enlace   un enlace externo (Substack, Instagram, etc.)
+   Los textos van en dos idiomas, así:  { es:"Texto", en:"Text" }
+   Si el texto es igual en los dos (un nombre propio, por ejemplo
+   Insomnia), basta con escribirlo entre comillas.
 
-   - Si dejas un campo entre comillas vacío ("") aparece un
-     recuadro que te avisa que falta material.
-   - Si borras el campo completo, no aparece nada.
-   - Para añadir una pieza, copia una línea completa (de { a },).
+   Cada pieza puede tener:
+     titulo   el nombre de la pieza
+     nota     de qué trata y cuál fue tu papel (en es y en)
+     youtube  el ID del video (lo que va después de v= o de youtu.be/)
+     spotify  el final del enlace del episodio, por ejemplo "episode/XXXX"
+     imagen   la ruta de una imagen de la carpeta img/
+     enlace   un enlace externo
+   Para añadir una pieza, copia una línea completa (de { a },).
    =============================================================== */
 const escenas = [
  { id:"audiovisual", nombre:"Audiovisual",
-   intro:"Cortos, video por encargo y posproducción.",
+   intro:{ es:"Cortos, video por encargo y posproducción.", en:"Short films, commissioned video and post-production." },
    piezas:[
-    { titulo:"Insomnia", nota:"Corto de 10 minutos hecho con Natalia Alvarado e Isabella Sierra. Actué en él y me encargué de la edición y la posproducción.", youtube:"BK_oc_6ROQs" },
-    { titulo:"Corto de Medios y poder", nota:"¿Qué pasa cuando el periodismo de causa se encuentra con la validación emocional y la cohesión ideológica? En este corto exploramos el enfoque del medio digital Jacarandas, centrado en el feminismo interseccional, los derechos sexuales y reproductivos y el activismo social, con una mirada crítica y satírica sobre cómo se consumen y se debaten las noticias hoy. Mi papel: actuación y cocreación del guion.", youtube:"x8t1YDGI-so" },
-    { titulo:"Corto de Narración y lenguajes híbridos", nota:"Mi papel: actuación, creación del guion y parte de la posproducción.", youtube:"wk-qhREymlM" },
-    { titulo:"Video sobre Michael Jackson", nota:"Video para Yulymundo, creadora de contenido. Estuve en todo el proceso audiovisual con ella: guion y planeación, grabación, escenografía y posproducción.", youtube:"VkDQhue3w2A" }
+    { titulo:"Insomnia", nota:{ es:"Corto de 10 minutos hecho con Natalia Alvarado e Isabella Sierra. Actué en él y me encargué de la edición y la posproducción.", en:"A 10-minute short film made with Natalia Alvarado and Isabella Sierra. I acted in it and handled the editing and post-production." }, youtube:"BK_oc_6ROQs" },
+    { titulo:{ es:"Corto de Medios y poder", en:"Media and Power short film" }, nota:{ es:"¿Qué pasa cuando el periodismo de causa se encuentra con la validación emocional y la cohesión ideológica? En este corto exploramos el enfoque del medio digital Jacarandas, centrado en el feminismo interseccional, los derechos sexuales y reproductivos y el activismo social, con una mirada crítica y satírica sobre cómo se consumen y se debaten las noticias hoy. Mi papel: actuación y cocreación del guion.", en:"What happens when cause-driven journalism meets emotional validation and ideological cohesion? In this short film we explore the approach of the digital outlet Jacarandas, centered on intersectional feminism, sexual and reproductive rights and social activism, with a critical, satirical look at how news is consumed and debated today. My role: acting and co-writing the script." }, youtube:"x8t1YDGI-so" },
+    { titulo:{ es:"Corto de Narración y lenguajes híbridos", en:"Narrative and Hybrid Languages short film" }, nota:{ es:"Mi papel: actuación, creación del guion y parte de la posproducción.", en:"My role: acting, writing the script and part of the post-production." }, youtube:"wk-qhREymlM" },
+    { titulo:{ es:"Video sobre Michael Jackson", en:"Video about Michael Jackson" }, nota:{ es:"Video para Yulymundo, creadora de contenido. Estuve en todo el proceso audiovisual con ella: guion y planeación, grabación, escenografía y posproducción.", en:"Video for Yulymundo, a content creator. I took part in the whole audiovisual process with her: script and planning, shooting, set design and post-production." }, youtube:"VkDQhue3w2A" }
    ]},
- { id:"sonoro", nombre:"Sonoro",
-   intro:"Podcast, grabación de sonido y actuación de voz.",
+ { id:"sonoro", nombre:{ es:"Sonoro", en:"Sound" },
+   intro:{ es:"Podcast, grabación de sonido y actuación de voz.", en:"Podcast, sound recording and voice acting." },
    piezas:[
-    { titulo:"No le hagas caso", nota:"Ficción sonora de thriller y distopía digital, para escuchar con audífonos. En una Bogotá bajo estado de conmoción interior, donde el gobierno bloquea las plataformas digitales, Simón intenta conectarse en plena madrugada mientras su mejor amiga Melisa asegura haber encontrado un túnel para hablar sin vigilancia. Guion, montaje, edición, diseño sonoro y mezcla con Lorena Jaime; actué como Simón. Advertencia: lenguaje explícito y temas sensibles.", spotify:"episode/3sAqzgrn33m5adb5sJu8Ko" },
-    { titulo:"Grabación de sonido", nota:"He hecho entrevistas para podcast de no ficción y foley para podcast y proyectos sonoros experimentales." },
-    { titulo:"Actuación de voz", nota:"Interpreté a Simón en No le hagas caso." }
+    { titulo:"No le hagas caso", nota:{ es:"Ficción sonora de thriller y distopía digital, para escuchar con audífonos. En una Bogotá bajo estado de conmoción interior, donde el gobierno bloquea las plataformas digitales, Simón intenta conectarse en plena madrugada mientras su mejor amiga Melisa asegura haber encontrado un túnel para hablar sin vigilancia. Guion, montaje, edición, diseño sonoro y mezcla con Lorena Jaime; actué como Simón. Advertencia: lenguaje explícito y temas sensibles.", en:"A sound-fiction thriller of digital dystopia, best heard with headphones. In a Bogotá under a state of internal commotion, where the government blocks digital platforms, Simón tries to get online in the middle of the night while his best friend Melisa claims to have found a tunnel to talk without surveillance. Script, editing, sound design and mixing with Lorena Jaime; I acted as Simón. Warning: explicit language and sensitive topics." }, spotify:"episode/3sAqzgrn33m5adb5sJu8Ko" },
+    { titulo:{ es:"Grabación de sonido", en:"Sound recording" }, nota:{ es:"He hecho entrevistas para podcast de no ficción y foley para podcast y proyectos sonoros experimentales.", en:"I have recorded interviews for non-fiction podcasts and done foley for podcasts and experimental sound projects." } },
+    { titulo:{ es:"Actuación de voz", en:"Voice acting" }, nota:{ es:"Interpreté a Simón en No le hagas caso.", en:"I played Simón in No le hagas caso." } }
    ]},
- { id:"corporal", nombre:"Corporal",
-   intro:"El cuerpo como medio. Mi rama favorita.",
+ { id:"corporal", nombre:{ es:"Corporal", en:"Body" },
+   intro:{ es:"El cuerpo como medio. Mi rama favorita.", en:"The body as a medium. My favorite branch." },
    piezas:[
-    { titulo:"Discordancia", nota:"Performance individual de diez minutos que explora cómo las etiquetas y roles de género se presentan como naturales cuando son construcciones sociales arbitrarias. A partir de una silueta en contraluz y de espaldas, la pieza juega con la relación entre significante y significado y con cómo la etiqueta llega antes que la persona. Hice todo el proceso de creación, planeación y realización.", youtube:"tTxghlBA0Mg" },
-    { titulo:"Actuación para cámara", nota:"Mi trabajo como actor en Insomnia, con Natalia Alvarado e Isabella Sierra.", youtube:"BK_oc_6ROQs" },
-    { titulo:"Festival de danza árabe, Universidad El Bosque", nota:"Hago parte de la selección de danza contemporánea de la Universidad de los Andes, con la que representé a la universidad en este festival.", enlace:"https://youtu.be/LW0a1VjSvgE" }
+    { titulo:"Discordancia", nota:{ es:"Performance individual de diez minutos que explora cómo las etiquetas y roles de género se presentan como naturales cuando son construcciones sociales arbitrarias. A partir de una silueta en contraluz y de espaldas, la pieza juega con la relación entre significante y significado y con cómo la etiqueta llega antes que la persona. Hice todo el proceso de creación, planeación y realización.", en:"An individual ten-minute performance that explores how gender labels and roles are presented as natural when they are arbitrary social constructions. Starting from a backlit silhouette seen from behind, the piece plays with the relationship between signifier and signified and with how the label arrives before the person. I did the whole process of creation, planning and production." }, youtube:"tTxghlBA0Mg" },
+    { titulo:{ es:"Actuación para cámara", en:"Acting for camera" }, nota:{ es:"Mi trabajo como actor en Insomnia, con Natalia Alvarado e Isabella Sierra.", en:"My work as an actor in Insomnia, with Natalia Alvarado and Isabella Sierra." }, youtube:"BK_oc_6ROQs" },
+    { titulo:{ es:"Festival de danza árabe, Universidad El Bosque", en:"Arabic dance festival, Universidad El Bosque" }, nota:{ es:"Hago parte de la selección de danza contemporánea de la Universidad de los Andes, con la que representé a la universidad en este festival.", en:"I am part of the contemporary dance team of Universidad de los Andes, with which I represented the university at this festival." }, enlace:"https://youtu.be/LW0a1VjSvgE" }
    ]},
- { id:"escritural", nombre:"Escritural",
-   intro:"Textos que escribí en la carrera.",
+ { id:"escritural", nombre:{ es:"Escritural", en:"Writing" },
+   intro:{ es:"Textos que escribí en la carrera.", en:"Texts I wrote during my degree." },
    piezas:[
-    { titulo:"Catarata", nota:"Cuento de ficción, entrega final de Narrativa Escritural 2. Publicado en El Afluente, en Substack.", enlace:"https://elafluente.substack.com/p/catarata" }
+    { titulo:"Catarata", nota:{ es:"Cuento de ficción, entrega final de Narrativa Escritural 2. Publicado en El Afluente, en Substack.", en:"A fiction story, final assignment of Narrativa Escritural 2. Published in El Afluente, on Substack." }, enlace:"https://elafluente.substack.com/p/catarata" }
    ]},
- { id:"multimedia", nombre:"Multimedia y transmedia",
-   intro:"Una historia que cambia de pantalla.",
+ { id:"multimedia", nombre:{ es:"Multimedia y transmedia", en:"Multimedia and transmedia" },
+   intro:{ es:"Una historia que cambia de pantalla.", en:"A story that changes screens." },
    piezas:[
-    { titulo:"Primera página web", nota:"Hecha en Taller Multimedia.", enlace:"https://germangonzalezgo.github.io/Entrega_final_german/" }
+    { titulo:{ es:"Primera página web", en:"First website" }, nota:{ es:"Hecha en Taller Multimedia.", en:"Made in Taller Multimedia." }, enlace:"https://germangonzalezgo.github.io/Entrega_final_german/" }
    ]},
- { id:"otros", nombre:"Otros",
-   intro:"Lo que no cupo en otra parte.",
+ { id:"otros", nombre:{ es:"Sobre la mesa", en:"On the table" },
+   intro:{ es:"Lo que no cupo en otra parte.", en:"What didn't fit anywhere else." },
    piezas:[
-    { titulo:"Rock D la Sabana", nota:"Hago parte del equipo: cubrimiento, posproducción y, de vez en cuando, prensa.", enlace:"https://www.instagram.com/rockdlasabana" },
-    { titulo:"Mi perfil profesional", nota:"Mis proyectos con el medio digital con el que trabajo.", enlace:"https://www.instagram.com/germangonzalezgo" }
+    { titulo:"Rock D la Sabana", nota:{ es:"Hago parte del equipo: cubrimiento, posproducción y, de vez en cuando, prensa.", en:"I am part of the team: event coverage, post-production and, now and then, press." }, enlace:"https://www.instagram.com/rockdlasabana" },
+    { titulo:{ es:"Mi perfil profesional", en:"My professional profile" }, nota:{ es:"Mis proyectos con el medio digital con el que trabajo.", en:"My projects with the digital outlet I work with." }, enlace:"https://www.instagram.com/germangonzalezgo" }
    ]}
 ];
 
+/* Reel y publicación de Instagram (se muestran al final de Audiovisual).
+   Pega el enlace limpio, sin lo que sigue al signo ? */
+const instagram = {
+  titulo:{ es:"Reel y publicación", en:"Reel and post" },
+  piezas:[
+    { url:"https://www.instagram.com/reel/De2U4DfBNWz/", nota:{ es:"Reel de Rock D la Sabana que edité.", en:"A Rock D la Sabana reel that I edited." } },
+    { url:"https://www.instagram.com/p/Dat9ZXTDcm2/", nota:{ es:"Publicación de mi perfil profesional.", en:"A post from my professional profile." } }
+  ]
+};
+
 /* ---------- Desde aquí no necesitas tocar nada ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = x => typeof x === "string" ? esc(x) : `<span data-l="es">${esc(x.es)}</span><span data-l="en">${esc(x.en)}</span>`;
 const vacio = (p, k) => Object.prototype.hasOwnProperty.call(p, k) && !p[k];
 const lleno = (p, k) => p[k];
+const VER = { es:"Ver pieza", en:"View piece" };
+const VERIG = { es:"Ver en Instagram", en:"View on Instagram" };
 
 function medio(p) {
-  if (lleno(p,"youtube")) return `<div class="video" data-yt="${esc(p.youtube)}" style="background-image:url(https://i.ytimg.com/vi/${esc(p.youtube)}/hqdefault.jpg)"><button type="button" aria-label="Reproducir ${esc(p.titulo)}"></button></div>`;
+  const t = typeof p.titulo === "string" ? p.titulo : p.titulo.es;
+  if (lleno(p,"youtube")) return `<div class="video" data-yt="${esc(p.youtube)}" style="background-image:url(https://i.ytimg.com/vi/${esc(p.youtube)}/hqdefault.jpg)"><button type="button" aria-label="Play / Reproducir: ${esc(t)}"></button></div>`;
   if (vacio(p,"youtube")) return `<div class="hueco">Aquí va el video. Pega su ID de YouTube.</div>`;
-  if (lleno(p,"spotify")) return `<iframe class="spotify" loading="lazy" title="${esc(p.titulo)}" src="https://open.spotify.com/embed/${esc(p.spotify)}" allow="encrypted-media"></iframe>`;
+  if (lleno(p,"spotify")) return `<iframe class="spotify" loading="lazy" title="${esc(t)}" src="https://open.spotify.com/embed/${esc(p.spotify)}" allow="encrypted-media"></iframe>`;
   if (vacio(p,"spotify")) return `<div class="hueco">Aquí va el episodio. Pega el final de su enlace de Spotify.</div>`;
-  if (lleno(p,"imagen")) return `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy">`;
+  if (lleno(p,"imagen")) return `<img src="${esc(p.imagen)}" alt="${esc(t)}" loading="lazy">`;
   if (vacio(p,"imagen")) return `<div class="hueco">Aquí va una imagen. Súbela a la carpeta img/.</div>`;
   return "";
 }
-function enlace(p) {
-  if (lleno(p,"enlace")) return `<a class="ver" href="${esc(p.enlace)}" target="_blank" rel="noopener">Ver pieza</a>`;
-  if (vacio(p,"enlace")) return `<span class="pendiente">(enlace pendiente)</span>`;
-  return "";
-}
+const enlace = p => lleno(p,"enlace") ? `<a class="ver" href="${esc(p.enlace)}" target="_blank" rel="noopener">${T(VER)}</a>` : "";
+
+const bloqueIG = () => `<div class="pareja"><h3 class="sub">${T(instagram.titulo)}</h3><div class="ig-fila">${instagram.piezas.map(p => `<figure class="ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(p.url)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="${esc(p.url)}" target="_blank" rel="noopener">Instagram</a></blockquote><figcaption>${T(p.nota)} <a class="ver" href="${esc(p.url)}" target="_blank" rel="noopener">${T(VERIG)}</a></figcaption></figure>`).join("")}</div></div>`;
 
 const main = document.getElementById("escenas");
-const indice = document.getElementById("indice");
-const lista = [{ id:"portada", nombre:"Inicio" }, ...escenas, { id:"cierre", nombre:"Contacto" }];
-
 escenas.forEach(e => {
   const s = document.createElement("section");
   s.className = "escena"; s.id = e.id;
   s.setAttribute("aria-labelledby", "t-" + e.id);
   s.innerHTML = `${e.id === "corporal" ? '<div class="palabra" aria-hidden="true">cuerpo cuerpo cuerpo</div>' : ""}
-   <div class="dentro"><h2 id="t-${e.id}">${esc(e.nombre)}</h2><p class="intro">${esc(e.intro)}</p>
-   <div class="piezas">${e.piezas.map(p => `<article class="pieza"><div class="int">${medio(p)}<h3><span>${esc(p.titulo)}</span></h3>${p.nota ? `<p>${esc(p.nota)}</p>` : ""}${enlace(p)}</div></article>`).join("")}</div></div>`;
+   <div class="dentro"><h2 id="t-${e.id}">${T(e.nombre)}</h2><p class="intro">${T(e.intro)}</p>
+   <div class="piezas">${e.piezas.map(p => `<article class="pieza"><div class="int">${medio(p)}<h3><span>${T(p.titulo)}</span></h3>${p.nota ? `<p>${T(p.nota)}</p>` : ""}${enlace(p)}</div></article>`).join("")}</div>${e.id === "audiovisual" ? bloqueIG() : ""}</div>`;
   main.appendChild(s);
 });
 
-/* Cierre: cambia los enlaces */
-const cierre = document.createElement("section");
-cierre.className = "escena"; cierre.id = "cierre";
-cierre.innerHTML = `<div class="dentro"><h2>Escríbeme</h2>
+/* Contacto: cambia tus enlaces aquí si hace falta */
+const contacto = document.createElement("section");
+contacto.className = "escena"; contacto.id = "contacto";
+contacto.innerHTML = `<div class="dentro"><h2>${T({ es:"Escríbeme", en:"Get in touch" })}</h2>
  <ul>
   <li><a href="https://www.instagram.com/germangonzalezgo" target="_blank" rel="noopener">Instagram</a></li>
   <li><a href="https://www.linkedin.com/in/germang-gonzalezg" target="_blank" rel="noopener">LinkedIn</a></li>
-  <li><a href="mailto:gonzalezgomezgerman901@gmail.com">Correo</a></li>
+  <li><a href="mailto:gonzalezgomezgerman901@gmail.com">${T({ es:"Correo", en:"Email" })}</a></li>
  </ul></div>`;
-main.appendChild(cierre);
+main.appendChild(contacto);
 
-/* Índice lateral */
-lista.forEach(e => {
-  const li = document.createElement("li");
-  li.innerHTML = `<a href="#${e.id}" aria-label="${esc(e.nombre)}"><span class="et">${esc(e.nombre)}</span><span class="pt"></span></a>`;
-  indice.appendChild(li);
-});
-const enlacesIndice = [...indice.querySelectorAll("a")];
-const secciones = lista.map(e => document.getElementById(e.id));
-secciones.forEach(s => {
-  new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) enlacesIndice.forEach((a, i) => a.classList.toggle("activa", secciones[i] === s));
-  }), { rootMargin: "-45% 0px -45% 0px" }).observe(s);
-});
+/* Menú con todas las secciones */
+const itemsMenu = [
+  { id:"portada", nombre:{ es:"Inicio", en:"Home" }, d:{ es:"Quién soy.", en:"Who I am." } },
+  ...escenas.map(e => ({ id:e.id, nombre:e.nombre, d:e.intro })),
+  { id:"contacto", nombre:{ es:"Contacto", en:"Contact" }, d:{ es:"Redes y correo.", en:"Social media and email." } }
+];
+document.getElementById("listaMenu").innerHTML = itemsMenu.map(i => `<a href="#${i.id}"><span class="mn">${T(i.nombre)}</span><span class="md">${T(i.d)}</span></a>`).join("");
+const boton = document.getElementById("botonMenu"), menu = document.getElementById("menu");
+function abrir(v) { document.body.classList.toggle("menu", v); boton.setAttribute("aria-expanded", v); menu.inert = !v; }
+boton.addEventListener("click", () => abrir(!document.body.classList.contains("menu")));
+menu.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") abrir(false); });
 
-/* Piezas: aparecen al entrar; en Otros caen con un ángulo al azar */
+/* Idioma: automático según el navegador; el botón lo cambia y se recuerda */
+const TITULO = { es:"Germán González, narrativas digitales", en:"Germán González, digital narratives" };
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.title = TITULO[l];
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let inicial = null;
+try { inicial = localStorage.getItem("lang"); } catch (e) {}
+if (inicial !== "es" && inicial !== "en") {
+  const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "es").toLowerCase();
+  inicial = nav.startsWith("es") ? "es" : "en";
+}
+setLang(inicial);
+
+/* Piezas: aparecen al entrar; en Sobre la mesa caen con un ángulo al azar */
 document.querySelectorAll("#otros .pieza").forEach(p => {
   p.style.setProperty("--r0", (Math.random() * 50 - 25).toFixed(1) + "deg");
   p.style.setProperty("--r", (Math.random() * 7 - 3.5).toFixed(1) + "deg");
@@ -274,13 +334,24 @@ const ver = new IntersectionObserver(es => es.forEach(en => {
 }), { threshold: 0.15 });
 document.querySelectorAll(".pieza").forEach(p => ver.observe(p));
 
-/* Videos: se cargan solo al tocar */
+/* Videos de YouTube: se cargan solo al tocar */
 document.addEventListener("click", ev => {
   const b = ev.target.closest(".video button");
   if (!b) return;
   const v = b.parentElement;
   v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 });
+
+/* Instagram: el reproductor se carga solo cuando te acercas */
+const pareja = document.querySelector(".pareja");
+if (pareja) new IntersectionObserver((es, o) => {
+  if (es[0].isIntersecting) {
+    o.disconnect();
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://www.instagram.com/embed.js";
+    document.body.appendChild(sc);
+  }
+}, { rootMargin: "400px" }).observe(pareja);
 
 /* Corporal: las piezas giran con el scroll y la palabra se desliza */
 const corp = document.getElementById("corporal");
@@ -297,7 +368,7 @@ function girar() {
   corp.style.setProperty("--prog", Math.min(1, Math.max(0, -r.top / (r.height - vh))).toFixed(3));
 }
 if (movimiento) {
-  addEventListener("scroll", () => { if (!espera) { espera = true; requestAnimationFrame(girar); } }, { passive: true });
+  addEventListener("scroll", () => { if (!espera) { espera = true; requestAnimationFrame(girar); } }, { passive:true });
   girar();
 }
 
@@ -308,7 +379,7 @@ if (movimiento) {
   const letras = [];
   h1.querySelectorAll(".linea").forEach(l => {
     const t = l.textContent; l.textContent = ""; l.setAttribute("aria-hidden", "true");
-    [...t].forEach(c => { const s = document.createElement("span"); s.className = "letra"; s.textContent = c; l.appendChild(s); letras.push(s); });
+    [...t].forEach(c => { const sp = document.createElement("span"); sp.className = "letra"; sp.textContent = c; l.appendChild(sp); letras.push(sp); });
   });
   const radio = 190;
   const soltar = () => letras.forEach(l => { l.classList.remove("activa"); l.style.transform = ""; });
